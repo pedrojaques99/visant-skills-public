@@ -222,8 +222,7 @@ the equivalent from the three steps above.
 ### Verified in production
 
 **[19 real cases in references/verified-production.md](references/verified-production.md)**,
-each with the variable it protects. Most repeated: a price in copy is a claim
-about the database; silent-empty is the dominant lie, told one layer down.
+each with the variable it protects. Most repeated: a price in copy is a claim about the database; silent-empty is the dominant lie, told one layer down.
 
 ## Navigation
 
@@ -232,6 +231,7 @@ about the database; silent-empty is the dominant lie, told one layer down.
 | Queues, lists, editors, dashboards, admin, keyboard flow | [work-surface.md](references/work-surface.md) |
 | Inspector, editor sidebar, settings panel (which control for which data; non-blocking, resizable, `J`/`K` triage) | [work-surface.md](references/work-surface.md) "A control takes the shape of its data" and "Side panel (non-blocking inspector)", then `visant-refine` control-panels.md |
 | Canvas, maps, free-form/spatial editors, infinite boards | [spatial-surface.md](references/spatial-surface.md) |
+| Games, kiosks, brand experiences, 3D configurators, installations: UI that belongs to a world | [immersive-surface.md](references/immersive-surface.md) |
 | Forms and dialogs: decluttering fields, what to do when the screen refuses | [work-surface.md](references/work-surface.md), sections "Forms: an empty field is not a field" and "What the screen says when it refuses" |
 | Client sites, landing, onboarding, pricing, upgrade paths | [acquisition-surface.md](references/acquisition-surface.md) |
 | Billing, destructive actions, data writes, confirmations | [trust-surface.md](references/trust-surface.md) |

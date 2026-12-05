@@ -36,6 +36,7 @@ Decide in this order. Full numeric catalog + severity for audits → **`referenc
 5. **Only `transform` + `opacity`** (GPU). Never animate `width/height/margin/padding`. Opening to a size you don't know is the one named exception: [`0fr → 1fr`](references/motion-rules.md#opening-without-measuring), no measuring.
 6. **Springs** only for momentum/gesture (drag, flick). A menu fade uses duration, not spring.
 7. **Interruptible** = CSS transition / spring, not `@keyframes` (which restarts from zero).
+8. **The medium dictates the curve.** The idiom follows what the surface is made of: stepped, discrete frames (`steps()`, held poses, no easing between pixels) for pixel art and retro; springs with momentum for touch and physical objects; cuts on the beat for video and music; slow eased drifts for print-like editorial. The tokens still apply: the step count, the spring and the hold time live in the SSoT like any duration.
 
 ## 2. Gotchas (non-obvious, all battle-tested; read before you write)
 
@@ -61,6 +62,9 @@ Sound is motion for the ear and obeys the same ceilings. The house engine is `sf
 - **Never on hover by default**, only where the person acts. Exception that works: a dock where the pointer crossing icons ticks a tiny `detent`, throttled ~45ms.
 - **Armed, not autoplayed:** AudioContext created only after a real gesture (`navigator.userActivation`), muted under `prefers-reduced-motion`, a saved preference wins, per-timbre minimum interval, random offset/±6% pitch so twelve hits don't read as a loop. Only on `(pointer: fine)`; the toggle hides on touch.
 - **Level:** every timbre below a typical UI click (~-44 dBFS RMS); measure with an `OfflineAudioContext` render and keep the numbers in a table in the source comment.
+- **Weight by importance, never one sound for everything.** Short and quiet is the floor; the step up in level and length follows the action's weight: a tab switch < a toggle < a confirmed purchase, a level cleared, a file sent. The most frequent action gets the softest sound or none (typing, scrolling, stepping through a list). One sample on every action makes the rare one inaudible.
+- **Ducked under content.** When the product plays its own music, video or voice, UI sounds sit below it (a few dB under, or muted while speech plays), never at the same level. A game's menu click does not cover the soundtrack; a player's tap does not cover the dialogue.
+- **Same timbre family as the brand's world.** A wooden click in a metal world reads as foreign, like a finish (`visant-design` [brand-idiom §8](../visant-design/references/brand-idiom.md#8-finish-and-material)). Audit: catalog [76](../visant-killer/references/slop-catalog.md#76-loud-ui-sound).
 
 ## 3. The API (the starter's `lib/motion.ts`; map to the repo's own names)
 

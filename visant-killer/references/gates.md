@@ -124,8 +124,9 @@ green. One line of reason each; the full case is in the catalog.
 | `blur-on-card` | `backdrop-blur` on an in-flow element | with nothing behind it blurs nothing, it only costs GPU (18) |
 | `side-stripe` | `border-l-2`, inline `borderLeft`, `inset Npx 0 0` on a selected/highlighted item | the template accent bar: selection is background + weight or a full 1px ring (68) |
 | `invisible-range` | `<input type="range">` at opacity 0 that still takes the pointer | iOS Safari answers only on the native thumb, so the piece ignores the finger while Chromium passes; give the input `pointer-events-none` and the box the handlers. Reads the tag only: opacity in a CSS class is caught on screen by `corta-scan` (`range-invisivel`) |
+| `color-glow` | zero-offset blurred shadow or Tailwind colored shadow in a saturated color | warn-only: tier, rarity or selection said by a halo; the object should change form, color only confirms (70) |
 
-- **Warn-only rules** (catalog 47 to 57 and `hover-lift`) print `[WARN]` and never close the gate: [catalog](slop-catalog.md#warn-only-signals-47-to-57).
+- **Warn-only rules** (catalog 47 to 57, `hover-lift` and `color-glow`) print `[WARN]` and never close the gate: [catalog](slop-catalog.md#warn-only-signals-47-to-57).
 - **Its finding is a cut candidate, not an automatic fix.** One of those lines
   may be the only one that really guides. Confirm at `file:line`.
 - **The exception exists and must justify itself** (format below). A gesture

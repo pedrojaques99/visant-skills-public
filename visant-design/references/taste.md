@@ -69,3 +69,51 @@ Each rule here came from an owner pointing at a real screen and saying what was 
 **Tell:** a warning or error strip across the middle of the content, pushing the work down to announce something about one block. One owner rejected six screens for this same reason in one review.
 
 **Instead:** a block's warning becomes a quiet chip on that block ("2 warnings") that expands in place, with a short, friendly line and the action that resolves it. Only an error that stops the whole screen takes the screen. A warning nobody on the screen can act on is not shown there.
+
+## 12. Separate by depth, tone or material, not by a line
+
+**Tell:** every group, card and panel drawn as a stroked rectangle; a product photo, a plan card or a game inventory slot sitting in a line frame; outlines doing the work of hierarchy ([catalog 53](../../visant-killer/references/slop-catalog.md#53-a-bordered-box-around-everything), [65](../../visant-killer/references/slop-catalog.md#65-heavy-stroke-on-every-card)).
+
+**Instead:** the surface steps in or out. A recess (inset, darker well) for what holds content, a lift (elevation, lighter plane) for what floats, a tonal shift between neighbors, or more space between groups than inside them ([foundations §3](foundations.md#3-grouping)). On an object surface (a card that is a thing, a tile, a slot, a device frame) the edge comes from the material itself: a bevel, a cut, a shadow it would cast. A 1px hairline stays for dense work chrome (tables, inputs), where a line is the cheapest separation.
+
+**Test:** delete every border. If the groups still read, the borders were noise; if they don't, fix the spacing or the tone, not the stroke.
+
+## 13. State lives in the object, color only confirms
+
+**Tell:** plan tiers, priority, rarity or severity told apart only by a colored border, a tinted badge or a glow; the same card in four hues. In grayscale, or to a colorblind user, the tiers collapse into one ([foundations §5](foundations.md#5-color)).
+
+**Instead:** the object changes form. A higher plan gets more material (a heavier plate, a fuller illustration, a larger frame), an urgent ticket changes silhouette or position (pinned, wider, a notch), a rare item is made of something rarer, a critical alert breaks the grid. Color can repeat the message; it is never the only one carrying it.
+
+**Test:** screenshot in grayscale. Can you still rank the items?
+
+## 14. The object fills its frame
+
+**Tell:** an image or asset inside a frame inside the container: a padding ring of background around a product photo, a box around a 3D render, a thumb with its own inner border, a grain or noise overlay laid on an asset that was rendered clean.
+
+**Instead:** render or crop the asset to the container's shape and let the container be the frame. The image reaches the edges (or a deliberate, shared margin from rule 3); its texture is its own. A treatment over an asset is one the asset was made with (the same light, the same palette), or none.
+
+**Test:** count the edges around the picture. More than one is a frame too many.
+
+## 15. Secondary faces are quiet
+
+**Tell:** a loud logo on the back of a card, a placeholder tile, a loading screen or an empty slot; the brand mark at full contrast wherever there is nothing else to show.
+
+**Instead:** low-contrast texture with the mark in relief or tone on tone: the back of a playing card, the watermark on a check. The face the user came for carries the contrast; the faces between get just enough to say "something belongs here".
+
+**Test:** squint at a grid with half the items loaded. Does the eye go to the loaded ones?
+
+## 16. The payoff never truncates
+
+**Tell:** the screen the user came for (result, reward, receipt, order summary, report) shows "+3 more", an ellipsis on the item name, a collapsed list of what they earned.
+
+**Instead:** on the climax show everything, at a size that fits it: wrap, scale or paginate inside the moment, never hide. Truncation is for lists the user scans on the way somewhere (a feed, a table, a sidebar), not for the thing they arrived for.
+
+**Test:** list what the user just got. Is every item fully readable without a click?
+
+## 17. Show the change, don't announce it
+
+**Tell:** a toast saying "Saved!", a label saying "Added to cart", a banner saying "Level up", while the object it talks about did not move.
+
+**Instead:** the change is visible on the thing: the counter ticks, the item lands in the cart, the row settles, the bar fills. An icon or a brief effect beats a sentence. A toast earns its place only when the change happened off screen or carries an undo ([visant-motion §6](../../visant-motion/SKILL.md#6-reuse-before-rebuilding)).
+
+**Test:** hide the toast. Can the user still tell what happened?

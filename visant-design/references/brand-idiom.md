@@ -64,5 +64,16 @@ Design and brand calls are the owner's. One checkpoint, after the table and the 
 - Show 2 to 3 directions for the shine regions and the core components, **your recommendation first**.
 - Use the cheapest preview that decides: ASCII or a wireframe for structure (where the object sits, what is hidden); a real frame or screenshot when the decision is visual (color field, illustration, the moment itself).
 - After the pick, work to the end. Before install, push or "done", show the before and after side by side.
+- Show options and before/after as a clean gallery, one set at a time at natural size, never a bordered table of thumbnails: `node <skill-dir>/scripts/compara.mjs --help`.
 
 Ask only what the code and the idiom cannot answer. A question the brand guideline already answers wastes the owner's time.
+
+## 8. Finish and material
+
+The idiom covers how surfaces are made, not just what is drawn on them.
+
+- **The finish matches the brand's world.** Worn or clean, matte or glossy, flat or lit is a brand decision, written in the idiom list like the colors. A glossy plastic button in a raw, handmade brand reads fake; so does grime in a clinical one (a bank, a lab, a hospital app). The rule is coherence, not a taste for either end: one finish across the surfaces of a world, and a change of finish only where the world changes (the product inside a marketing page, a modal from another system).
+- **The signature material is reserved.** The brand's most expensive treatment (chrome, foil, an animated gradient, a 3D render, a metallic type) lives only in the brand moment: the logo, the hero, the reward, the unboxing, the receipt of a big purchase. Everywhere else the same element is plain. Spread across every button, it stops being a signature and becomes the background.
+- **Ornament sits on structure.** Fasteners, rivets, corner marks, flourishes and dividers go where the structure really changes: a corner that holds, a seam between two materials, the boundary between sections. One on every card, edge and heading turns into texture and stops meaning anything (catalog [51](../../visant-killer/references/slop-catalog.md#51-a-divider-between-everything), [74](../../visant-killer/references/slop-catalog.md#74-ornament-everywhere)).
+
+**Test:** list every place the signature material appears. More than the brand moments named in §3 means it is diluted. Then hold a screen next to the brand's own photography or packaging: does the finish belong to the same world?
