@@ -133,3 +133,14 @@ export function LinhaSelecionada({ ativa }: { ativa: boolean }) {
     </ul>
   );
 }
+
+// EXPECTED color-glow: 3 (tier told apart only by a saturated halo)
+export function PlanoBrilhando({ tier }: { tier: number }) {
+  return (
+    <ul>
+      <li className="shadow-lg shadow-purple-500/50">pro</li>
+      <li style={{ boxShadow: '0 0 24px rgba(168, 85, 247, 0.6)' }}>team</li>
+      <li className={tier > 2 ? 'drop-shadow-[0_0_8px_#22d3ee]' : ''}>enterprise</li>
+    </ul>
+  );
+}

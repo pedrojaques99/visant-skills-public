@@ -27,6 +27,8 @@ The dose depends on the piece.
 | Money, permission, data, deletion, settings | **Almost none.** Personality shows only in tone. |
 | Charts and data | **Light.** The brand's colours and type, but only while they stay readable. |
 
+The dose holds for materials too. A brand's most expensive treatment (its foil, its chrome, its 3D render) lives in the brand moment and nowhere else. A fintech kept its metallic card render for the sign-up reveal and the card screen; the dashboards around it stayed flat. A game kept the polished metal for the rarest reward; the rest of its menus were plain wood.
+
 ## When it is not working
 
 - **Swap test.** For a brand moment, imagine a competitor's logo on the piece. If the piece would still fit them, it probably needs more of this brand. This test does not apply to work screens.
@@ -38,3 +40,11 @@ The dose depends on the piece.
 A techno collective's showreel went through two versions.
 - **v1** was clean and generic.
 - **v2** was approved on first watch. Its transitions were sliced from the collective's own shader tool, and its texture came from the xerox slides of its deck. The ink tremor ran over its symbol. The cuts fell on the eighth notes of a track from its own label.
+
+A production studio's showreel was called "slop, no seasoning" while it borrowed a ref's grammar (diagram lines, braces, an isometric stack). The approved version took everything from the studio itself:
+- each letter of its wordmark became a window onto one of its films;
+- every image entered "printed" in a dither of its three inks;
+- its pixel glyphs plotted at the edges and became the transition grid;
+- its feather symbol swept across a cut.
+
+The owner also cut what still read as a preset: a palette pulled from the footage instead of the brand's, a bento of app mockups, and a zoom into a tile.

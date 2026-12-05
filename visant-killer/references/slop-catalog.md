@@ -675,6 +675,53 @@ From a desktop agents app redesigned in a first-run pass (case in [cases.md](cas
 **Fix.** Legibility comes from position (where the frame is calm), size and weight, or from the frame itself (punch-in, darker flash). Texture belongs to the letter, e.g. ink bleed on the edge, never a halo around it.
 **Test.** Turn the shadow off. If the line stops reading, move or resize it; do not bring the shadow back.
 
+## Signals from a material redesign (70–76)
+
+From a redesign the owner approved, where the old screens were correct, tokenized and still read as a template: every state said by a colored outline, every object in a line frame. Warn-level until a second case is recorded. Rules on the positive side: [taste 12–17](../../visant-design/references/taste.md#12-separate-by-depth-tone-or-material-not-by-a-line) and [brand-idiom §8](../../visant-design/references/brand-idiom.md#8-finish-and-material).
+
+### 70. Color or glow as the only state carrier
+
+**Symptom.** Plan tiers, priority, rarity or severity told apart only by a colored border, a tinted badge or a saturated glow (`0 0 24px` in the accent, `shadow-purple-500/50`); the four tiers are one card in four hues.
+**Fix.** The state changes the object: more material, another silhouette, another position or size. Color confirms ([taste 13](../../visant-design/references/taste.md#13-state-lives-in-the-object-color-only-confirms)).
+**Test.** Screenshot in grayscale. Can you still rank the items?
+**Detector.** `noise-scan`, rule `color-glow` (warn-only): a zero-offset blurred shadow or a Tailwind colored shadow in a saturated color.
+
+### 71. Line frame on an object surface
+
+**Symptom.** A thing the user handles (a product, a plan, an inventory slot, a ticket, a device) drawn as a stroked rectangle, so the screen reads as a wireframe of itself. Related to 53 and 65.
+**Fix.** Separate by depth, tone or material: recess, lift, tonal step, bevel, or space ([taste 12](../../visant-design/references/taste.md#12-separate-by-depth-tone-or-material-not-by-a-line)). The 1px hairline stays for dense work chrome.
+**Test.** Delete every border. If the groups still read, the borders were noise.
+
+### 72. Finish foreign to the brand's world
+
+**Symptom.** Glossy plastic highlights and soft gradients in a raw, handmade brand; grime, scratches or paper texture in a clinical one; or two finishes on one screen with no change of world between them.
+**Fix.** One finish per world, written in the idiom ([brand-idiom §8](../../visant-design/references/brand-idiom.md#8-finish-and-material)). Change it only where the world changes.
+**Test.** Hold the screen next to the brand's own photography or packaging. Same world?
+
+### 73. Frame or texture over the asset
+
+**Symptom.** A padding ring of background around a product photo or render, a box around an image already in a card, a noise or grain overlay on an asset rendered clean.
+**Fix.** Crop or render the asset to the container and let the container be the frame; texture only if the asset was made with it ([taste 14](../../visant-design/references/taste.md#14-the-object-fills-its-frame)).
+**Test.** Count the edges around the picture. More than one is a frame too many.
+
+### 74. Ornament everywhere
+
+**Symptom.** Corner marks, rivets, flourishes or dividers on every card, heading and edge, the same detail repeated until it reads as wallpaper. Related to 51.
+**Fix.** Ornament only where the structure changes: a corner that holds, a seam between two materials, a section boundary.
+**Test.** Remove half of them at random. If nothing is lost, remove the other half and put back only the ones that mark a joint.
+
+### 75. Truncated payoff
+
+**Symptom.** The screen the user came for (result, reward, receipt, summary, report) shows "+3", an ellipsis on a name, or a collapsed list of what they got.
+**Fix.** Show everything: wrap, scale or paginate inside the moment. Truncation is for lists on the way somewhere ([taste 16](../../visant-design/references/taste.md#16-the-payoff-never-truncates)).
+**Test.** List what the user just got. Is every item readable without a click?
+
+### 76. Loud UI sound
+
+**Symptom.** One sound for every action, a chime on hover, a frequent action (typing, toggling, stepping) with the loudest sound, a UI sound playing over the product's own music, video or voice at the same level.
+**Fix.** Short, quiet, weighted by the action's importance; the most frequent action gets the softest sound or none; UI sound ducks under content ([visant-motion §2b](../../visant-motion/SKILL.md#2b-sound-sfx-analog-clicks-only-where-the-person-acts)).
+**Test.** Use the screen for one minute with sound on. Which sound did you start to hear as noise? That one goes down or goes away.
+
 ## Quick sweep
 
 ```bash
@@ -688,6 +735,12 @@ rg -U 'border[^"]*rounded[\s\S]{0,400}border[^"]*rounded' --glob '*.tsx' # box i
 rg '>\s*(~/|\$ |// )|src/app/' --glob '*.tsx'                             # code breadcrumb (55)
 rg '>\s*(/?0[1-9]\b|§ ?[0-9])' --glob '*.tsx'                             # numbered section (56)
 rg -c 'font-mono' --glob '*.tsx' | sort -t: -k2 -rn | head                # mono on everything (57): the top is where it became a second font
+
+# material redesign (70–76): candidates, never a verdict (noise-scan has `color-glow` for 70)
+rg '0 0 [0-9]{2}px|0_0_[0-9]{2}px|shadow-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]' --glob '*.{tsx,css}'   # glow as the state (70)
+rg -c 'border(-[0-9])? [^"]*rounded' --glob '*.tsx' | sort -t: -k2 -rn | head   # line frame on every object (71): look at the top file
+rg -i 'noise|grain' --glob '*.{tsx,css}' | rg -i 'img|image|thumb|cover|after|overlay'   # texture over the asset (73)
+rg '\+\{?[a-z.]*(length|count|rest)|line-clamp|truncate' --glob '**/*{result,reward,receipt,summary,success,complete}*.tsx'   # truncated payoff (75)
 
 # tool panels (58–63): candidates, never a verdict
 rg -U '<Select[\s\S]{0,600}?</Select>' --glob '*.tsx' | rg -c '<SelectItem'   # few items in a Select (58): segmented?

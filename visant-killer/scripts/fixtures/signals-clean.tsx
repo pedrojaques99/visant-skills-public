@@ -145,3 +145,15 @@ export function MonoNoCodigo({ item }: { item: { id: string; hash: string } }) {
 export function LinhaSelecionadaLimpa({ ativa }: { ativa: boolean }) {
   return <li style={ativa ? { boxShadow: 'inset 0 0 0 1px currentColor', fontWeight: 700 } : undefined}>direct</li>;
 }
+
+// EXPECTED color-glow: 0 (neutral glow, offset shadow, focus ring, token color)
+export function PlanoMaterial() {
+  return (
+    <ul>
+      <li style={{ boxShadow: '0 0 24px rgba(0, 0, 0, 0.4)' }}>pro</li>
+      <li className="shadow-[0_8px_24px_rgba(0,0,0,0.12)]">team</li>
+      <li style={{ boxShadow: '0 0 0 2px #3b82f6' }}>enterprise</li>
+      <li style={{ boxShadow: '0 0 16px var(--accent)' }}>custom</li>
+    </ul>
+  );
+}

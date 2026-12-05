@@ -1354,6 +1354,64 @@ REGRAS.push({
 });
 
 /*
+ * A saturated glow as the state carrier (catalog 70).
+ *
+ * A zero-offset blurred shadow (`0 0 24px`) or a Tailwind colored shadow
+ * (`shadow-purple-500/50`) in a saturated color: the plan tier, the rarity, the
+ * selected card or the "AI" button told apart by a halo. From a redesign the
+ * owner approved, where every tier of an object differed only by its glow; the
+ * fix gave each tier its own material and form, and color only confirmed it.
+ * Warn-only: a brand moment may glow on purpose, and the detector cannot tell
+ * a hero from a list. Neutral shadows (gray, black, white), offset shadows,
+ * focus rings (`0 0 0 2px`) and `var(...)` colors stay out: the regex only
+ * flags what it can see is saturated.
+ */
+const MATIZ_TW = 'red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose';
+function corSaturada(cor) {
+  let r, g, b;
+  let m = cor.match(/^#([0-9a-f]{3}|[0-9a-f]{6})(?:[0-9a-f]{2})?$/i);
+  if (m) {
+    const h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+    [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  } else if ((m = cor.match(/^rgba?\(\s*(\d+)[\s,_]+(\d+)[\s,_]+(\d+)/i))) {
+    [r, g, b] = m.slice(1, 4).map(Number);
+  } else if ((m = cor.match(/^hsla?\(\s*[\d.]+(?:deg)?[\s,_]+([\d.]+)%[\s,_]+([\d.]+)%/i))) {
+    const sat = Number(m[1]);
+    const luz = Number(m[2]);
+    return sat >= 40 && luz >= 20 && luz <= 85;
+  } else return false;
+  const max = Math.max(r, g, b) / 255;
+  const min = Math.min(r, g, b) / 255;
+  const l = (max + min) / 2;
+  const sat = max === min ? 0 : (max - min) / (1 - Math.abs(2 * l - 1));
+  return sat >= 0.4 && l >= 0.2 && l <= 0.85;
+}
+REGRAS.push({
+  id: 'color-glow',
+  descricao: 'saturated zero-offset glow or colored shadow as the state carrier (catalog 70; warn-only)',
+  piso: 1,
+  achar(src) {
+    const s = semComentarioCod(src);
+    const out = [];
+    const vistos = new Set();
+    const push = (idx, amostra) => {
+      const l = linhaEm(s, idx);
+      if (vistos.has(l)) return;
+      vistos.add(l);
+      out.push({ linha: l, amostra });
+    };
+    for (const m of s.matchAll(new RegExp(String.raw`(?<![\w-])(?:drop-)?shadow-(?:${MATIZ_TW})-\d{2,3}(?:\/\d{1,3})?(?![\w-])`, 'g'))) push(m.index, m[0]);
+    /* `0 0 <blur>px <color>` in CSS, a style object or an arbitrary Tailwind value (`_` for spaces). */
+    const re = /(?<![\d.])0(?:px)?[\s_]+0(?:px)?[\s_]+(\d+(?:\.\d+)?)px(?:[\s_]+\d+(?:\.\d+)?px)?[\s_]+(#[0-9a-f]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\))/gi;
+    for (const m of s.matchAll(re)) {
+      if (Number(m[1]) < 4) continue;
+      if (corSaturada(m[2])) push(m.index, m[0]);
+    }
+    return out;
+  },
+});
+
+/*
  * An invisible native range laid over a piece as its pointer layer. Chromium
  * jumps to the point touched, so every automated check passes; iOS Safari answers
  * only on the native thumb, and an invisible input has none to find. Found on a
@@ -2221,7 +2279,7 @@ REGRAS_GLOBAIS.push({
  */
 const AVISOS = new Set([
   'tag-everywhere', 'italic-headline-word', 'display-serif-tight', 'divider-everywhere', 'opacity-ladder',
-  'box-in-box', 'code-crumb', 'numbered-section', 'mono-everywhere', 'hover-lift',
+  'box-in-box', 'code-crumb', 'numbered-section', 'mono-everywhere', 'hover-lift', 'color-glow',
 ]);
 
 export function scanRuido(files) {
@@ -2424,6 +2482,8 @@ function selfTest() {
     'mono-everywhere': 10,
     /* signals-dirty: className, inline borderLeft and inset shadow = 3; signals-clean uses a full ring and stays silent. */
     'side-stripe': 3,
+    /* signals-dirty: Tailwind colored shadow, inline rgba glow, arbitrary drop-shadow hex = 3; signals-clean keeps a neutral glow, an offset shadow and a focus ring at zero. */
+    'color-glow': 3,
   };
 
   let falhou = 0;
