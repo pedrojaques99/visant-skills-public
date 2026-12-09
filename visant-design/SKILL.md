@@ -24,6 +24,7 @@ Pick one track:
 | "Improve", "redesign", "UI/UX end-to-end", "this looks bad" | [End to end](#end-to-end) |
 | Several screens with no pattern between them | [Many screens](#many-screens) |
 | "Audit", "review", "is this good" | [visant-killer](../visant-killer/SKILL.md): change nothing until the user answers its closing question |
+| Graphic, editorial, print, PDF, menu, catalog | [visant-editorial](../visant-editorial/SKILL.md): adapt to medium & brand instead of SaaS UI rules |
 | One detail: motion, chart, panel, component demo | [Single topic](#single-topic) |
 
 ## Clean
