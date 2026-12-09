@@ -614,7 +614,10 @@ function textOfCode(line) {
     // CSS math and variables inside a string are code, not copy.
     if (/\p{L}/u.test(s) && !/calc\(|var\(--/.test(s)) out.push(s);
   }
-  for (const m of line.matchAll(JSX_TEXT_RE)) out.push(m[1]);
+  // Between the `>` of a TypeScript generic and the next `<` sits type code, not JSX text:
+  // `travadas: Set<string>; caladas: Set<string>` and `Omit<A, 'b'> | null; x?: boolean`. Real JSX text
+  // never opens with `;` nor `| null` (a comma is allowed: prose after an inline tag) (measured on jaques-os, Camadas.tsx and Planos.tsx).
+  for (const m of line.matchAll(JSX_TEXT_RE)) if (!/^\s*(?:;|\|\s*(?:null|undefined)\b)/.test(m[1])) out.push(m[1]);
   const bare = line.trim();
   if (!out.length && /^\p{L}/u.test(bare) && !/[=;(){}<>\[\]]|=>|^(import|export|const|let|var|return|if|else|for|while|function|type|interface)\b/.test(bare)
       && bare.split(/\s+/).length >= 3) out.push(bare);
