@@ -12,7 +12,7 @@
  *
  * Each kind gets the view that reads fastest, and can switch:
  *   text   short: one line, what left struck, what came in marked (the edit as
- *          a proofreader writes it). Long: side by side.
+ *          a proofreader writes it). Long: side by side, changes marked on each side.
  *   code   line diff with a -/+ gutter, the changed words marked inside the
  *          changed lines. Or split, rows aligned.
  *   img    a curtain (the @visant/ui photo-compare anatomy: the top layer is
@@ -136,9 +136,6 @@ export function build(spec, { base, outAbs, embed = false, lang = 'pt' }) {
       card.views = card.only ? [] : ['uni', 'split'];
     } else {
       card.ops = diff(before, after);
-      /* A rewrite, not an edit: marking every fragment is noise, show the two texts clean. */
-      const changed = card.ops.reduce((n, [s, op]) => n + (op === '=' ? 0 : s.length), 0);
-      if (!card.only && changed / (before.length + after.length) > 0.6) card.rewrite = true;
       const short = Math.max(before.length, after.length) <= INLINE_MAX && !/\n/.test(before + after);
       card.views = card.only ? [] : short ? ['uni', 'split'] : ['split', 'uni'];
     }
@@ -419,10 +416,7 @@ function textView(it, view) {
   const g = h('div', 'split');
   for (const [k, keep, cap] of [['b', ['-'], T.before], ['a', ['+'], T.after]]) {
     const c = h('div'); c.append(h('div', 'cap', cap));
-    const p = h('div', 'prose ' + k);
-    if (it.rewrite) p.textContent = it.ops.filter(([, op]) => op === '=' || keep.includes(op)).map(([s]) => s).join('');
-    else p.append(marks(it.ops, keep));
-    c.append(p); g.append(c);
+    const p = h('div', 'prose ' + k); p.append(marks(it.ops, keep)); c.append(p); g.append(c);
   }
   return g;
 }
@@ -669,8 +663,6 @@ function selfTest() {
   check(html.includes('"kind":"img"') && html.includes('a.png') && html.includes('"only":"added"'), 'image guessed, added');
   check(html.includes('"views":["uni","split"]'), 'short text opens inline');
   check(html.includes('"views":["split","uni"]'), 'long text opens side by side');
-  const rw = build({ items: [{ why: 'rw', before: 'Somos uma agência apaixonada por design e inovação', after: 'Estúdio de branding em Curitiba desde 2019' }] }, { base: dir, outAbs: join(dir, 'r.html') }).html;
-  check(rw.includes('"rewrite":true'), 'a rewrite is shown clean');
   const inj = build({ items: [{ why: '</script><b>', before: 'x', after: 'y' }] }, { base: dir, outAbs: join(dir, 'o.html') }).html;
   check(!inj.includes('</script><b>'), 'data cannot close the script tag');
   if (bad) { console.error(`revisa self-test: ${bad} failure(s)`); process.exit(1); }
