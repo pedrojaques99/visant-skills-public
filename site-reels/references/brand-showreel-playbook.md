@@ -138,6 +138,25 @@ Every ref changes subject by **transformation inside the shot** or by a **graphi
 5. Keep one palette and treat the real photos inside brand frames.
 6. Run the release-level pass in `showreel-variants.md`. Patch black frames with `scripts/tapar-pretos.sh`.
 
+## Production techniques that worked (production studio film, real client footage)
+The brand was an audiovisual studio. v1 was called "slop, no seasoning, very static": 11 of 32 s were nearly still, the pieces sat at ~5% of the frame, and the grammar was the ref's. The version the owner approved ("pica") was built from these pieces.
+- **Measure stillness, don't eyeball it:** take the mean frame difference per second (`fps=10,scale=320:-1,tblend=all_mode=difference,signalstats`). A second below ~3 reads as a still. The target is that no second falls below 3 except a deliberate breath on the logo.
+- **The studio's own films beat stills:** if the client makes video, get their reel (on Vimeo, a logged-in `cookies.txt` exported by the owner, deleted after use; never solve captchas or spoof TLS). Cut clips with a script that detects scene cuts around each requested start and snaps the clip inside one shot. Cards and windows may hold cuts; hero bands and cards with copy may not. The work's real titles go on screen, never "Projeto 1".
+- **The wordmark as a window:**
+  - Export each letter of the official logo SVG as its own mask, keeping the logo's viewBox.
+  - Each letter is a full-logo-size box with `mask-image` set to that letter, playing a different film.
+  - Size each film to that letter's bbox (measured from the path data), so every letter shows a whole frame rather than a sliver.
+  - Letters light up one at a time; on the drop all of them swap films in a cascade.
+  - In 9:16 the word splits into two rows, like the brand's posters.
+- **Brand-ink dither "print" reveals:**
+  - Pre-render a 3-ink ordered-Bayer (8×8) version of every still and clip, in the brand's inks.
+  - Stack it over the original and step a Bayer-threshold mask (9 PNG tiles, `mask-image`) off at 12 fps.
+  - Every image enters "printed" and resolves. Pure CSS, so it is render-safe.
+- **A procedural brand FX layer:** one deterministic `<canvas>` over the film, drawn on `hf-seek`. It plays the house pattern engine's transitions in the brand palette, plus a field of the brand's pixel glyphs drawn plotter-style at 12 fps in zones per shot. Expose it as a small preview app, so the owner can tune zones and transitions.
+- **Pixel match cut instead of a zoom:** the outgoing shot dissolves into a grid of brand pixels (cell size and ink layout set by a fixed formula). The next shot opens on the identical grid, which then dissolves over the new image.
+- **The symbol as a sweep:** the brand shape, scaled to cover the frame for about 0.2 s, crosses one cut. Use it once.
+- **Two-point alignment** (translate · rotate · scale from two source points to two screen points) drives both the shape match cut (dots → gradient → the shape printed on a T-shirt, on one axis) and the locked-axis logo burst.
+
 ## Anti-patterns that were scored low
 - **The slideshow:** one full-frame mockup after another with a slow push, 1.3–1.9 s each.
 - **An invented construction grid:** thin radial guides and a circle behind a logo outline draw that don't come from the brand's real construction.
@@ -145,3 +164,8 @@ Every ref changes subject by **transformation inside the shot** or by a **graphi
 - **Piano music.**
 - **Distorting the logo:** `scaleX` or `scaleY` squash or stretch to make the wordmark appear or disappear ("nunca anime assim"). The brand's misuse rules forbid it too. Reveal by mask or slide at true proportions.
 - **AI icon art on texture backgrounds, a generic 3D tunnel, or the same hero clip twice** (Visant 360 review).
+- **App/site chrome as a scene:** a bento of social-post and stories mockups, or a "studio panel + card carousel" split screen, reads as a template ("tipo bento box com paleta").
+- **A palette that isn't the brand's:** a palette extracted from the footage was rejected at once ("paleta tem que ser a paleta da marca"). Any palette block shows the brand's colours, named, with hex.
+- **Zooming into a tile as a transition:** a 6.5× camera dive into one bento cell was called "transição muito slop". Cut on brand material instead: pixel grid, symbol sweep, dither, wordmark.
+- **Borrowing the ref's grammar wholesale:** diagram lines, `{ }` braces, an isometric stack and a perspective track lifted from a ref fit any brand (swap test). Keep the ref's rhythm and build the shapes from the brand.
+- **Pure black end card** when black isn't a brand colour: screen-blend the 3D logo render over the brand's dark ink.

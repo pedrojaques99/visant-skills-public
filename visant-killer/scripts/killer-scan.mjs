@@ -714,7 +714,11 @@ const TS_PARAM = /\b\w+\??\s*:\s*(?:string|number|boolean|unknown|null|undefined
  * (type array) or a glued `.member`, with or without `)` before it. Prose after
  * an inline tag starts with `). Then` (period and SPACE), and that is still
  * extracted; the fixture locks the counterexample. */
-const GENERIC_TAIL = /^(?:\[\]|\)?\.[A-Za-z_$])/;
+/* Also a type member after the generic: `travadas: Set<string>; caladas: Set<string>` handed over
+ * `; caladas: Set` and `Omit<A, 'b'> | null; x?: boolean` handed over `| null; ...` (jaques-os editor,
+ * Camadas.tsx and Planos.tsx, 2026-12-09). Screen text never opens with `;` nor with `| null`. A comma
+ * stays allowed: prose after an inline tag can open with one. */
+const GENERIC_TAIL = /^(?:\[\]|\)?\.[A-Za-z_$]|\s*;|\s*\|\s*(?:null|undefined)\b)/;
 
 /* key=value pair separated by semicolons: cookie, header, query string.
    `document.cookie = 'auth_error=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'`
@@ -890,6 +894,10 @@ function looksLikeCopy(s) {
   if (SO_SEPARADOR_COM_VICIO.test(s)) return true;
   const t = s.trim();
   if (t.length < 4) return false;
+  /* Screen text never opens with a semicolon. The string loop pairs quotes and hands over what sits
+     BETWEEN two literals of a union type: `'entrada' | 'saida'; preset: Omit<A, 'hfId'` gave
+     `; preset: Omit<A,` (jaques-os editor, Planos.tsx, 2026-12-09). */
+  if (t.startsWith(';')) return false;
   if (!/\p{L}/u.test(t)) return false;
   if (CLASSY.test(t)) return false;
   if (CODEY.test(t)) return false;

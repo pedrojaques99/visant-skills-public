@@ -89,16 +89,20 @@ def main():
     if not url:
         sys.exit("FAILED: no media url in " + json.dumps(res)[:400])
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    urllib.request.urlretrieve(url, a.out)
-    if a.tool == "video-generate":
-        sheet(a.out, os.path.splitext(a.out)[0] + "_sheet.png")
-
+    # log first: a paid result must never be lost to a failed download
     log = a.log or os.path.join(os.path.dirname(os.path.abspath(a.out)), "takes.jsonl")
     entry = {"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "tool": a.tool, "out": os.path.basename(a.out), "url": url,
              "seed": res.get("seed", args.get("seed")), "model": res.get("modelUsed") or res.get("model"),
              "mode": args.get("klingMode"), "args": args}
     with open(log, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    print("url: " + url, flush=True)
+    # the R2 CDN answers 403 to urllib's default User-Agent
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=300) as r, open(a.out, "wb") as f:
+        f.write(r.read())
+    if a.tool == "video-generate":
+        sheet(a.out, os.path.splitext(a.out)[0] + "_sheet.png")
     print(json.dumps({"ok": True, "out": a.out, "url": url, "seed": entry["seed"]}))
 
 

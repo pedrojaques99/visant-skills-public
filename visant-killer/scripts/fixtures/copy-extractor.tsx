@@ -319,3 +319,10 @@ export function PropsDoc() {
     </div>
   );
 }
+
+// TypeScript member after a generic is type code, not JSX text (jaques-os editor, 2026-12-09):
+type Faixas = { travadas: Set<string>; caladas: Set<string>; solo: Set<string> }; // IGNORA
+type Acao = { preset: Omit<Faixas, 'solo' | 'caladas'> | null; substituir?: boolean }; // IGNORA
+export const ComVirgula = () => <p><b>Ímã</b>, a régua e a agulha andam juntos EXTRAI</p>;
+type AcaoDoEditor = {}
+  | { acao: 'animar'; hfId: string; papel: 'entrada' | 'saida'; preset: Omit<AnimacaoGravada, 'hfId' | 'papel'> | null; substituir?: boolean } // IGNORA
