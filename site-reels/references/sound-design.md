@@ -134,6 +134,20 @@ through the room.
 
 ## Track and mix
 
+- **One SFX family per brand effect, from real objects:**
+  - a photo "printing" in dither: a tape-deck button;
+  - a pixel glyph being born: a typewriter key;
+  - TV-bar flashes: radio tuning plus an old TV switch;
+  - a dither curtain: radio interference;
+  - the logo burst: amplifier snap buttons;
+  - split wordmark panels sliding: a plastic mechanism;
+  - the symbol sweep: air, bamboo or cloth.
+
+  Generate the curtain and glyph cues from the same FX config the canvas reads, so tuning the FX moves the sound with it.
+- **Measure SFX against music; never assume.** "SFX and sound design are weak" turned out to be SFX sitting 15 dB under the track (SFX-only −27.7 against mix −12.9 LUFS). Render the SFX bed alone (`remixar_sfx.py --sem-trilha`) and aim for about 7 dB under the full mix.
+- **Thin repeating families.** 19 tape clicks and 71 glyph ticks in 32 s became one texture ("print"). After every shot has emitted its cues, enforce a minimum interval per family in time order (print 2 s, glyph 0.35 s, tick 0.12 s) and attenuate the small ones.
+- **Original track on the film's clock:** when the owner asks for an authorial track, compose it from sample one-shots at the film's BPM. Sources are the owner's favourite drum kit, a pad library and CC0 tonal one-shots tuned by speed. Build the form from the film's acts: build quieter than the drop (+9 dB measured), a 0.25 s breath before the drop, a break, and a single hit on the logo. Nothing purely synthesised. Recipe and voice: the music skill, if installed.
+
 - **Music with drive** (racing, sport): FMA's CC0 catalogue is thin for drum & bass and breakbeat; most of it is CC BY or NC. Use Pixabay Music instead (Pixabay Content License: commercial use, no credit). `audio/pixabay_musica.py busca|baixa` goes through firecrawl because curl gets a 403, and writes a `.rights.json`. Find the drop with librosa (largest 2 s energy rise that stays high for 18 s), cut so it lands on the film's drop, and dip −16 dB for 0.26 s before it. Measure the delivered file (pre-drop, dip, drop, sustain) instead of trusting the cut.
 
 - **Compare tracks** by rendering the film **with no music in the composition**, then mixing each

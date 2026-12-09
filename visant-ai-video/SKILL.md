@@ -43,9 +43,25 @@ recordings of a site use `site-reels`.
 1. **Brief and refs.** Collect the product page and photo, the brand folder (logo PNG, font), the
    previous version if any. Save the refs in `<project>/refs/` and upload them with `visant upload <file> --json`.
 2. **Shot list** (rule zero). Propose it and wait.
-3. **Frames.** Generate them with the MCP tool `ai-generate-image` (`gemini-3-pro-image`, 2K, 9:16; it is fast
-   and safe through MCP). End frame first, then the start frame derived from it.
+3. **Frames.** One frame: the MCP tool `ai-generate-image` (`gemini-3-pro-image`, 2K, 9:16). A set of frames:
+   `python -I <skill-dir>/scripts/frames.py frames.json [name ...]`. It runs them in parallel through `render.py`;
+   a ref `"@name"` is an already generated frame, so dependent frames wait for theirs. Output goes to `out/` next to
+   the json. End frame first, then the start frame derived from it.
    Templates and the checklist are in [references/frames-and-prompts.md](references/frames-and-prompts.md). Read each frame and run the checklist before rendering.
+   - **Silent fallback.** When Gemini is down, the Visant router falls back to Ideogram, which takes one character
+     reference only: wrong person, no lock. Check `model` in `out/takes.jsonl` (or `fellBack`/provider in the
+     response). `frames.py` already moves Ideogram results to `out/_discard/`. Don't retry into a fallback loop; it costs credits.
+   - **Wardrobe is cast too.** Name the outfit in the prompt and pass the first approved frame that shows it as a
+     ref in every later scene. Clients notice pyjamas changing between scenes before anything else.
+   - **Fix in place, don't regenerate.** For one wrong detail (outfit, logo), pass the good frame as ref 1 plus the
+     correct source as ref 2: "Recreate reference image 1 exactly… Only change: …". Composition and face stay.
+   - **Logos on packaging get invented.** Always pass the logo PNG and ask for it "exactly, original colours". Zoom in
+     on the box before approving.
+   - **"More cinematic"** means designing each frame for its camera move: zenital, through foreground objects,
+     ground-level, high angle on stairs. Put the move in the shot list next to the frame.
+   - **Storyboard for the client:** one horizontal strip per video (frames in order with captions, end card last),
+     not one sheet with every version. In Figma, swap a frame in place with `upload_assets` + `nodeIds` on the image
+     rectangle, so comments stay attached.
 4. **Render** each scene in the background:
    ```bash
    python -I <skill-dir>/scripts/render.py takes/s2_args.json takes/s2.mp4
