@@ -1,6 +1,6 @@
 ---
 name: visant-editorial
-description: 'Graphic, editorial, and print/PDF design: menus, catalogs, lookbooks, commercial PDFs, invitations, and brand presentations. Adapts craft, typography, rhythm, and layout to each client and medium instead of applying SaaS UI rules. Use on "cardápio", "catálogo", "PDF", "editorial", "capa", "folheto", "menu", "lookbook", "apresentação", /visant-editorial.'
+description: 'Graphic, editorial and print/PDF design: menus, catalogs, lookbooks, sales PDFs, invitations and brand presentations. Adapts craft, typography, rhythm, and layout to each client and medium instead of applying SaaS UI rules. Use on "cardápio", "catálogo", "PDF", "editorial", "capa", "folheto", "menu", "lookbook", "apresentação", /visant-editorial.'
 metadata:
   family: design
   routes: visant-design visant-killer
@@ -51,4 +51,9 @@ SaaS UI detectors punish pill chips, display gradients, bleeding illustrations, 
 1. **Understand the brief & brand:** Audience, medium (WhatsApp PDF, print, social), real assets/photos, and tone.
 2. **Propose 2–3 directions when exploring:** Varying structure, surface (light/dark/textured), and pacing — not just swapping colors.
 3. **Build & visually inspect:** Check every page as a real viewer (legibility on mobile PDF, photo crop, breathing room, continuity across pages).
-4. **Refine with the owner:** Adapt based on what feels authentic to the brand and client.
+4. **Refine with the owner:** Adapt based on what feels authentic to the brand and client. Audit changes go to the owner as a review page, page renders as images: `node ../visant-killer/scripts/revisa.mjs review.json revisa.html` (✓ ✕ or a comment per change; apply only the ✓).
+
+## Neighbors
+
+- **[[visant-design]]**: app and SaaS screens; this skill is print, PDF and editorial pieces
+- **[[visant-killer]]**: auditing an app screen; its `revisa.mjs` is the review page used above

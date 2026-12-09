@@ -221,7 +221,7 @@ The same `AUDIT.md`, now with findings and score first, never just chat text
 the gate with a T3 and no positioning interrogation is an incomplete audit, and
 the report says so.
 
-**End by asking.** Give the confirmed defects as a numbered list with `file:line`, then one question: fix all, fix some by number, or leave them. Without anyone to answer (CI, a scheduled run), stop at the report.
+**End by asking, on a page.** Every confirmed defect and every proposal becomes one item in `review.json` (`at` file:line, `why` in one line, `before`, `after`: text, code or a screenshot path), then `node <skill-dir>/scripts/revisa.mjs review.json revisa.html`: before beside after, changed words marked, ✓ ✕ or a comment per card, and one button that copies the owner's reply (`✓ 1 3  ✕ 2`). In chat: the path and one question, no table of labels. Apply only the ✓ rows. Without anyone to answer (CI, a scheduled run), stop at the report and the page.
 
 ## Do not
 
@@ -245,7 +245,7 @@ Credits and lineage: [references/credits.md](references/credits.md).
 ## Neighbors
 
 - **Feedback**: when the work is delivered, ask once per session, in one line, what helped and what was missing; it goes to https://ui.visantlabs.com/skills#feedback
-- **[[visant-design]]**: the door when the ask is not yet an audit
+- **[[visant-design]]**: the door when the ask is not yet an audit; **[[visant-editorial]]** for print and PDF pieces, where SaaS UI rules do not apply
 - **[[visant-frontend]]**: decide what the screen should be; this skill judges what it is
 - **[[visant-motion]]**: how to fix what moves badly
 - **[[visant-refine]]**: how to fix a chart or panel

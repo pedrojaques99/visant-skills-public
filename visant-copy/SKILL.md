@@ -51,8 +51,8 @@ before writing anything longer than a section, in any register.
 **Only the tic fixes the linter points out go into the file.** A headline, lead
 or sentence that passes clean stays untouched, even if you think it sounds flat.
 
-Style improvements go as a **proposal table in the report** (key, before, after),
-and the user picks row by row. Rewriting what was already good burns trust and
+Style improvements go as a **review page**, `node ../visant-killer/scripts/revisa.mjs review.json revisa.html`
+(one item per key: `at`, `why`, `before`, `after`, changed words marked), and the user picks card by card. Rewriting what was already good burns trust and
 makes the user review the reviewer.
 
 **An audit changes nothing yet.** Asked to audit or review, deliver the table, tics
@@ -243,8 +243,8 @@ noun: [references/pipeline.md](references/pipeline.md#without-copyjson-echoes-in
    the old copy lies to the next dev.
 7. Run `copy-lint` again. With Visant's pipeline, also `copy:build` and
    `copy:check`. In a React/TS repo, `tsc --noEmit`.
-8. Report the before/after of the changed lines. The user approves text by
-   reading text, never by reading a summary of the text.
+8. Report the before/after of the changed lines on the review page (`revisa.mjs`, above). The user
+   approves text by reading text, never by reading a summary of the text.
 
 ## Neighbors
 

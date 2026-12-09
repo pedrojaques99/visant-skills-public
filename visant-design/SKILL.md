@@ -36,7 +36,7 @@ Keep the design. Remove the tells.
 3. **Mark where to spend before you cut.** Fill the craft column (shine / alive / sober) and, for each shine region, write its brand moment in one line: [brand-idiom.md](references/brand-idiom.md). Whatever leaves a shine region is replaced in the same change, never with nothing. A work screen keeps a live signal.
 4. Read the images, then [taste.md](references/taste.md) (rules from owner reviews). Fix the tells no detector sees: decorative gradients, purple as "AI", glow, emoji as icons, a card nested in a card ([foundations §3](references/foundations.md#3-grouping): almost always one box too many, a card alone is not), eyebrow labels over every heading ([limit](../visant-frontend/references/acquisition-surface.md#the-micro-label-tax-eyebrows-and-letterspaced-mono)), hype words, invented numbers.
 5. Run it again until it is clean, plus `node ../visant-killer/scripts/stroke-scan.mjs <ui paths>`: no stroke over 1px without a written reason, and selection said by color and a second cue ([focus and selection](references/foundations.md#8-interaction)). Report what you removed and what replaced it.
-6. Compare before and after side by side and show the owner **before** install, push or "done" (no owner in the loop: output the pair and stop). The score is not the verdict: it improves with every box you delete, and a screen stripped of its cards scored zero while its owner called it "too clean". `node ../visant-killer/scripts/regressao.mjs git HEAD <ui paths>` flags lost boxes, controls, chips and width. Show the pair as a gallery, not a grid of thumbs: `node <skill-dir>/scripts/compara.mjs out.html --col before=shots/before-*.png --col after=shots/after-*.png` (one set at a time, natural size, ← → to step, click to zoom).
+6. Compare before and after side by side and show the owner **before** install, push or "done" (no owner in the loop: output the pair and stop). The score is not the verdict: it improves with every box you delete, and a screen stripped of its cards scored zero while its owner called it "too clean". `node ../visant-killer/scripts/regressao.mjs git HEAD <ui paths>` flags lost boxes, controls, chips and width. Show the pair as a gallery, not a grid of thumbs: `node <skill-dir>/scripts/compara.mjs out.html --col before=shots/before-*.png --col after=shots/after-*.png` (one set at a time, natural size, ← → to step, click to zoom). When the pair is a list of changes to approve one by one, use `node ../visant-killer/scripts/revisa.mjs review.json revisa.html` instead: one card per change, ✓ ✕ or a comment, and a reply the owner pastes back.
 
 ## End to end
 
@@ -83,6 +83,7 @@ Before writing a component, check the repo's primitives, then [@visant/ui](https
 
 - **Feedback**: when the work is delivered, ask once per session, in one line, what helped and what was missing; it goes to https://ui.visantlabs.com/skills#feedback
 - **[[visant-killer]]**: audit what exists
+- **[[visant-editorial]]**: print, PDF and editorial pieces (menus, catalogs, decks)
 - **[[visant-frontend]]**: decide what should exist
 - **[[visant-motion]]**: how it moves
 - **[[visant-refine]]**: data and controls
