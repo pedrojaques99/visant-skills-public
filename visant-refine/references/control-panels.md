@@ -57,6 +57,9 @@ level up: what the panel shows is a function of what is selected.
 - **Work on the whole document is not under the selection.** Cuts of the
   whole edit, export framing, raw footage, project settings live in their own
   task tab ([mode rail](../../visant-frontend/references/work-surface.md#mode-rail-one-tab-per-task)).
+- **Categories of a floating panel go in a sidedeck:** icons glued to the
+  panel's left edge, one per section, and the panel folds down to the rail
+  ([sidedeck](../../visant-frontend/references/spatial-surface.md#sidedeck-an-icon-rail-glued-to-the-floating-deck)).
 - **Switching selection swaps the content in place,** with no close and reopen
   ([side panel](../../visant-frontend/references/work-surface.md#side-panel-non-blocking-inspector)).
 - **Test it by selecting each type.** For each one, count the folders in view and

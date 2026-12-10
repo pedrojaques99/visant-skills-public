@@ -465,6 +465,8 @@ the whole edit, layers, comments. Not one per feature, and rarely more than six.
 - **A tab with nothing to act on says why** ("select a clip"), instead of an empty
   column or a disappearing tab that moves the others.
 - What goes inside the selection tab: [control panels](../../visant-refine/references/control-panels.md#the-selection-decides-the-panel).
+- Over a full-bleed canvas the rail is glued to the left edge of the floating
+  deck and folds with it: [sidedeck](spatial-surface.md#sidedeck-an-icon-rail-glued-to-the-floating-deck).
 
 ## Navigation depth: tabs inside tabs are a map
 
