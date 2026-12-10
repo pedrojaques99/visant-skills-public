@@ -117,3 +117,11 @@ Each rule here came from an owner pointing at a real screen and saying what was 
 **Instead:** the change is visible on the thing: the counter ticks, the item lands in the cart, the row settles, the bar fills. An icon or a brief effect beats a sentence. A toast earns its place only when the change happened off screen or carries an undo ([visant-motion §6](../../visant-motion/SKILL.md#6-reuse-before-rebuilding)).
 
 **Test:** hide the toast. Can the user still tell what happened?
+
+## 18. A notice is a badge, not a phrase
+
+**Tell:** a list row or side panel that spells its status out ("12 tasks · 11 overdue · 13 open"), three phrases under every item, so the list reads as a paragraph and the counts compete with the names. Or the opposite fix gone wrong: the badges squeezed onto the name's line until the name truncates.
+
+**Instead:** each notice is a compact badge, icon plus number, one icon per kind (a ticket for tasks, an alarm for overdue, a question seal for what waits on an answer). The kind lives in the icon's shape and the number, color only confirms it ([§13](#13-state-lives-in-the-object-color-only-confirms)): the alert kinds get a faint tint of their color behind them, the neutral count gets none, and nothing is a solid fill except a single attention badge on the navigation. The full sentence stays in `title` and `aria-label`, so the hover and the screen reader still say it. The name keeps its whole line; badges sit on their own line beneath it, and a zero never draws a badge.
+
+**Test:** cover the badges' colors. Can you still tell overdue from open by shape? Then cover the badges entirely: is every name still readable in full?
