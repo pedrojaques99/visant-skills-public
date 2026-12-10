@@ -21,6 +21,77 @@ avoid.
   the canvas's own document flow, so they don't compete for space with its
   `flex`/`grid`.
 
+## Sidedeck: an icon rail glued to the floating deck
+
+When the controls of a full-bleed surface live in one floating deck, its
+categories and sections become a column of icons **glued to the deck's left
+edge**. The rail and the deck are one object, not two docks: they move, open
+and fold together. Which tabs exist and how they are named is the
+[mode rail](work-surface.md#mode-rail-one-tab-per-task) rule. This section
+covers how the pair is built and how it behaves.
+
+**Anatomy**
+
+- **One surface.** The rail shares the deck's material (same blur, border and
+  outer radius). A 1px divider separates them, never a gap. A rail floating
+  apart from its deck is two docks pretending to be one.
+- **Size.** Rail 40–48px wide, icon 16–20px inside a 32–36px target (44px on
+  touch). The order follows frequency of use; settings and help sit at the
+  bottom, set apart by space and not by a line.
+- **Active state with two cues:** a filled tile plus an edge mark on the side
+  that touches the deck, so the mark points at the content it opened. The
+  highlight slides between icons (shared `layoutId`, duration and easing from
+  the motion SSoT). It does not blink from one icon to the next.
+- **The icon is named once, in the deck header.** The open section's name is the
+  deck's title. Hover shows a tooltip on the **outer** side, never over the
+  deck, with the section's shortcut. Use a tooltip group: the first tooltip
+  waits about 300ms, and the next ones appear at once while the pointer runs
+  down the rail.
+- **Badge per section.** A dot on the icon means a value in that section
+  differs from its default (it pairs with the
+  [per-folder reset](../../visant-refine/references/control-panels.md#3-the-chrome-takes-the-shape-of-the-state))
+  or that the section needs attention. It is never a counter that is always on.
+
+**Behavior**
+
+- **Clicking the active icon folds the deck down to the rail.** The canvas gets
+  its room back, and the rail stays as the way back in. Clicking any icon
+  reopens the deck on that section. Never close the whole thing to an `×`.
+- **Constant width.** Every section opens at the same deck width. A deck that
+  jumps 280 → 360 → 300 between tabs moves everything under the pointer.
+  Animate with `transform` and opacity only (the refine-scan bans width
+  animation).
+- **Swap in place, keep the place.** The section content swaps without the deck
+  closing, and each section remembers its scroll and its open folders.
+- **The selection section follows the selection** (mode rail rule). The other
+  sections stay where the person left them.
+- **Keyboard:** `role="tablist"` with `aria-orientation="vertical"`, roving
+  tabindex, arrows to move inside the rail, a shortcut per section (digits
+  1–6 or a letter), and `Esc` to fold. Radix `Tabs` with
+  `orientation="vertical"` already gives you this; do not write it by hand.
+- **Docked to a side.** The deck can be dragged by the top of the rail and snaps
+  to the left or right edge. The rail stays on the side that faces the center
+  of the canvas, so the deck folds toward the edge of the screen.
+- **Under ~640px** the same tabs become the bottom bar of a sheet. Same icons,
+  same order, same shortcuts: one map, two layouts.
+
+**Inside each section** the controls are dynamic, not a list of the same
+row: [control panels](../../visant-refine/references/control-panels.md). That
+means one control per shape of data, conditional controls that appear only
+when they apply, scrub + typing + arrows on every number, and reset only when
+something is dirty.
+
+**Before building:** look for this pair in the registry (`visant-registry`) and
+in the repo. If it is not there, compose it from Radix `Tabs` + `Tooltip` + the
+repo's panel primitive. The custom part is the edge mark and the fold, nothing
+else.
+
+**Anti-patterns:** rail and deck as separate docks; an icon with no tooltip
+and no name in the header; an accordion inside a section that repeats the
+rail's categories ([tabs inside tabs](work-surface.md#navigation-depth-tabs-inside-tabs-are-a-map));
+a rail that grows one icon per feature; a deck whose width changes between
+sections.
+
 ## Clickable pins with state
 
 Each pin summarizes its main datum right on the map — status, badge, note —

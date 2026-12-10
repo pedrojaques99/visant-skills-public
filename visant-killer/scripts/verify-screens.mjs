@@ -29,6 +29,8 @@
 //   --out DIR           screenshots + report.json. Default: <tmp>/verify-screens
 //   --skip-paid a,b     routes that fire AI on mount. Default: /naming (confirmed in code)
 //   --allow-paid        opens the paid routes AND lets POSTs to paid endpoints through
+//   --block-writes      aborts EVERY non-GET /api call and stubs sendBeacon (dev server on a real database);
+//                       the aborted calls are listed in `paidBlocked`. Overrides --allow-paid's network side
 //
 // PAID ROUTE LOCK. Opening /naming on the real database charged and refunded credits (NamingMachinePage:
 // session saved in phase 'deck' + empty deck => useEffect calls fetchBatch => POST /api/ai/generate-naming).
@@ -73,6 +75,7 @@ export function parseArgs(argv) {
     out: path.join(os.tmpdir(), 'verify-screens'),
     skipPaid: DEFAULT_SKIP_PAID,
     allowPaid: false,
+    blockWrites: false,
     selfCheck: false,
     scanPaid: false,
   };
@@ -97,6 +100,7 @@ export function parseArgs(argv) {
     else if (a === '--out') o.out = path.resolve(val(i++));
     else if (a === '--skip-paid') o.skipPaid = splitRoutes(val(i++));
     else if (a === '--allow-paid') o.allowPaid = true;
+    else if (a === '--block-writes') o.blockWrites = true;
     else if (a === '--self-check') o.selfCheck = true;
     else if (a === '--scan-paid') o.scanPaid = true;
     else throw new Error(`unknown flag: ${a}`);
@@ -331,7 +335,16 @@ async function main() {
         { token, theme, key: o.themeKey }
       );
       await ctx.addInitScript(OUVINTES_INIT);
-      if (!o.allowPaid) {
+      if (o.blockWrites) {
+        // Real database behind the dev server: ANY non-GET to /api (autosave, settings PUT, view counters) is aborted,
+        // and sendBeacon is stubbed. dev-login already ran in Node before the context existed.
+        await ctx.addInitScript(() => { try { navigator.sendBeacon = () => true; } catch {} });
+        await ctx.route(/\/api\//, (route) => {
+          const m = route.request().method();
+          if (m === 'GET' || m === 'HEAD' || m === 'OPTIONS') return route.continue();
+          return route.abort('blockedbyclient');
+        });
+      } else if (!o.allowPaid) {
         await ctx.route(PAID_API, (route) =>
           route.request().method() === 'GET' ? route.continue() : route.abort('blockedbyclient')
         );
@@ -347,7 +360,7 @@ async function main() {
           if (r.status() >= 400 && /\/api\//.test(r.url())) apiFail.push(`${r.status()} ${new URL(r.url()).pathname}`);
         };
         const onFailed = (r) => {
-          if (PAID_API.test(r.url()) && r.method() !== 'GET') paidBlocked.push(`${r.method()} ${new URL(r.url()).pathname}`);
+          if ((o.blockWrites ? /\/api\//.test(r.url()) : PAID_API.test(r.url())) && !['GET', 'HEAD', 'OPTIONS'].includes(r.method())) paidBlocked.push(`${r.method()} ${new URL(r.url()).pathname}`);
         };
         page.on('console', onConsole);
         page.on('pageerror', onPageError);

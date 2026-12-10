@@ -1,6 +1,6 @@
 ---
 name: visant-refine
-description: 'One shared anatomy for charts, gauges, sparklines, simulation sliders, metric tiles and control panels, so a screen looks designed, not assembled. Use on "add a chart", "simulator slider", "control panel", "inspector", "polish this", "gráfico", "painel de controles", "burilar o painel", "refinar".'
+description: 'One shared anatomy for charts, gauges, sparklines, simulation sliders, metric tiles and control panels, so a screen looks designed, not assembled. Use on "add a chart", "simulator slider", "control panel", "inspector", "sidedeck", "polish this", "gráfico", "painel de controles", "burilar o painel", "refinar".'
 metadata:
   family: design
 ---
