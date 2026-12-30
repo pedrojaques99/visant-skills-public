@@ -29,7 +29,7 @@ A page for a visual editor. The first version was correct and scored clean: big 
 
 - **The demo moved into the first fold**, as a table with three ugly pieces to fix (a class, a party, a pastel stand) instead of one.
 - **Light tied to meaning.** A soft smoke behind the table rises, in the brand color, as the piece gets fixed. Undo, and it goes down. It is a brand effect that also tells you how far you got.
-- **Each product gets its own material.** The dithered light belongs to the Club, so it did not travel. The editor was named Buril (the steel tip an engraver pushes across a plate) and got an engraved plate: parallel lines that swell into the word, which the visitor can keep carving. Name, symbol and material come from the same idea.
+- **Each product gets its own material.** The dithered light belongs to the Club, so it did not travel. The editor is called Visant Midas (whatever the king touched changed) and got a printed word: it lands dry and white, cyan ink bleeds through it, and it bursts where the visitor touches. Name, symbol and material come from the same idea.
 - **The brand color took whole surfaces:** the light, a frame, the finale. The first try painted them orange, lime and lilac, borrowed from the sample cards, and the owner called it *"a branding crime"*. Life never means a new brand color.
 - **Text rows became three little scenes** that move: a locked block beside a selected one, a weight and a color changing, a card snapping back.
 - **The phone got the same toy.** Where the editor cannot run, one button plays the fix step by step.
