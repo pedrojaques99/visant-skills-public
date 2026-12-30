@@ -520,6 +520,35 @@ recording, the improvised line is the voice. Compare the transcription with the 
 every recording, and carry the improvised turns ("Aí três sócios resolveram isso", "e tem um
 detalhe:", "te dando mais respiro") into the next script.
 
+## 12. How the owner really talks (measured)
+
+Counted over 15,661 words of the owner's own recorded lessons (29/12/2026), after two landing versions were rejected: one "with a translated face", the next in an invented "colloquial" Portuguese made of short slogans. Colloquial words are not enough. **The sentence has to be built the way speech is built.**
+
+| Trait | Measured | So write |
+|---|---|---|
+| Sentences run and connect | median 13 words, mean 24 | Join two or three thoughts with "então", "só que", "aí", "e", "que". Not a row of 4-word lines |
+| "a gente" is the subject | 13.7 per 1,000 words | "A gente deixou essas peças feias de propósito" |
+| "você" leads, "teu/tua" mixes in | você 8.5, tu 0.6, teu 0.9 | "Você clica no que quer mudar e escreve com as tuas palavras". "Tu" as the subject is rare |
+| Explains by likeness, then the difference | "tipo o Premiere, só que" | "É tipo o Figma, só que em cima do site pronto" |
+| Plain verbs | fazer, mandar, colocar, trocar, testar | "Manda pro agente", "coloca no teu projeto". Not "envie", "adicione", "botar" as a tic |
+| Future with "vai" | "ele vai fazendo", "vai refinando" | The gerund shows the work going on: "vai arrumando do teu jeito" |
+| Warm diminutive, rarely | "legalzinho", "rapidinho" | One per page |
+| Says the limit in the same breath | "não é tão completo", "dá pra quebrar um galho" | "Aí por enquanto só dá pra comentar" |
+
+**Headings are phrases somebody would say**, not a mirrored couplet:
+
+| Rejected | Kept |
+|---|---|
+| Mexeu na tela, mudou no código. | E aqui aparece o que vai pro código |
+| Pede e vai vendo ele fazer. | O que der preguiça de fazer na mão, manda pro agente |
+| Antes que tu pergunte. | Umas dúvidas que sempre aparecem |
+
+**Leave out what only works out loud:** "né?", "tá ligado", "cara", "ó", restarts and repeated words. Take the joints and the order, not the noise.
+
+**Before writing for someone who has recordings, read them first.** Ten minutes of transcript beat any list of adjectives. For another person, count again: these numbers are his, not everyone's.
+
+**Test:** read the paragraph aloud in one go. If it sounds like a poster being read, the joints are missing.
+
 ## Brand glossary (Visant's own copy only)
 
 In client copy, the glossary is the client brand's, not this one.

@@ -36,7 +36,7 @@ Both extremes are defects: decoration on a work screen, and a shine screen strip
 - **The illustration explains the feature.** Pure brand art beside a title is decoration. Draw the sentence the title says: the team perched on the mascot, a status walking through their work until "approved". Each one makes the other easier to read.
 - **The object being made is the protagonist.** Canvas + deck: the object large, on its own color, standing still; the controls in a deck beside it that changes per step. A small preview card in a corner inverts the hierarchy.
 - **Textures come from the subject.** Hairline rings from an avatar, the product's own geometry. Dot grids, noise and mesh are every AI canvas (catalog 32).
-- **One moment per screen, then a thread.** Later steps carry a quieter echo: the mascot's eye alive at 52px, a smile when the thing is born. Under `prefers-reduced-motion` the moment still reads standing still.
+- **One moment per screen, then a thread.** On a long page a screen is a fold: each section is its own scene and the page ends in one ([life.md](life.md)). Later steps carry a quieter echo: the mascot's eye alive at 52px, a smile when the thing is born. Under `prefers-reduced-motion` the moment still reads standing still.
 
 ## 4. Core components get the biggest budget
 

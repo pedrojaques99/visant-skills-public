@@ -145,8 +145,8 @@ under its own name. In order of importance:
 
 1. **Spoken Brazilian, by ear.** "para" and "pra" both live here: written lines
    lean "para", spoken beats take "pra", "tá", "tô". Never swap one for the other
-   mechanically. No "cê", "mano", "tá ligado". Short imperative: "Lê e julga".
-2. **Short sentence after short sentence.** Average 12 words. **A verbless
+   mechanically. No "cê", "mano", "tá ligado". Short imperative: "Lê e julga". The sentence is built like speech, joined by "então", "só que", "aí": [measured from his recordings](references/voice.md#12-how-the-owner-really-talks-measured).
+2. **Plain sentences that connect, then a short one.** Around 12 words, and never a page of slogans. **A verbless
    fragment is a device**, always as a punch after the long sentence: "…e a marca
    se comporta de outro jeito três meses depois. Toda vez."
 3. **Scene instead of adjective.** Never "inconsistência de marca". Write what is

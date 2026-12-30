@@ -12,7 +12,8 @@ unsupervised.
 
 **Symptom.** In a calculation breakdown, every figure painted: revenue green, tax
 red, base white, exemption purple.
-**Fix.** Color is the exception. One neutral for everything, and color only where
+**Fix.** Inside data, color is the exception (this is about numbers, not about a
+landing: see [life.md](../../visant-design/references/life.md)). One neutral for the figures, and color only where
 there is a real exception (limit exceeded, negative balance, overdue deadline).
 Cash outflow is marked by the typographic minus (`− R$`), the close of a block by
 font weight.

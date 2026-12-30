@@ -11,7 +11,7 @@ Before you start, spend a few minutes looking at the brand's own material. Note 
 - **Material:** the textures in its deck or photos, such as xerox, scan, paper, metal or grain.
 - **Tools:** anything the brand built that makes images, such as a shader, generator or engine. Its output can become the effect.
 - **Type gesture:** how its fonts sit and move.
-- **Colour:** used as surfaces to stand on, not only as accents.
+- **Colour:** used as surfaces to stand on, not only as accents. The brand colour is fixed: vary its dose, never its hue. Visant is always cyan `#52ddeb`; read the hex from the guideline, do not pick one that "looks right".
 - **Voice and rhythm:** how it speaks, and its tempo. A music brand has a BPM.
 
 Look in the cheapest sources first: the brand guideline (Visant MCP `brand-guidelines-get`), then the deck and board, then the brand's tools and site, then the client folder. If something is missing, that is a question for the owner. Do not invent it.

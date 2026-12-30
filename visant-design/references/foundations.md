@@ -20,7 +20,7 @@ The surface decides the rules. Density that serves a work screen kills a landing
 
 - **Squint test.** Blur the screenshot. What you still see first must be what the job needs first. If it is the logo or a decoration, the hierarchy is wrong.
 - **One primary action per view.** Two filled buttons of the same color mean none is primary.
-- **Hierarchy uses size, weight, color and position.** Use the fewest that work. Start by quieting everything else before making the important thing louder.
+- **Hierarchy uses size, weight, color and position.** Use the fewest that work. On a work screen, quiet the rest before making the important thing louder. On a shine surface do the opposite: make the object bigger first.
 - **Isolation draws the eye** (Von Restorff effect). It works once per view. A highlight on everything is a highlight on nothing.
 - **First and last positions are remembered best** (serial position effect). Put the key actions of a nav at the ends, not the middle.
 
@@ -43,7 +43,7 @@ Gestalt is why a screen with every token right can still read wrong.
 
 ## 5. Color
 
-- Neutrals plus one accent. The accent means "act here" and nothing else.
+- On work screens: neutrals plus one accent, and the accent means "act here". On a shine surface this rule does not apply: the brand color may take whole surfaces, and other hues live inside the pieces shown ([life.md](life.md)). Keep one color for the main action either way.
 - Status colors mean status. Never decoration.
 - Color is never the only signal (WCAG 1.4.1). Add a word or an icon.
 - Contrast: text at least 4.5:1, large text 3:1, controls and meaningful graphics 3:1 (WCAG 2.2, 1.4.3 and 1.4.11). Measure it. Quiet gray on white fails more often than it looks.

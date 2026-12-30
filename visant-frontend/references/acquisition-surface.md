@@ -19,6 +19,10 @@ Visant-specific and what RCD does not carry.
 - [The micro-label tax (eyebrows and letterspaced mono)](#the-micro-label-tax-eyebrows-and-letterspaced-mono)
 - [Where work-surface rules still apply](#where-work-surface-rules-still-apply)
 
+**Clean is not enough here.** A stripped landing sells nothing: the product opens the
+page working, color comes from the pieces, and the end is a scene. The bar and the
+dead-fold check: [visant-design life.md](../../visant-design/references/life.md).
+
 ## The four-layer alignment test
 
 Run this before touching any acquisition surface. Write one sentence per layer:
